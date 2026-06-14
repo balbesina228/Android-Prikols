@@ -5,9 +5,9 @@
     android:padding="24dp">
 
     <TextView
-        android:text="Сумма заказа:"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:text="Сумма заказа:" />
 
     <EditText
         android:id="@+id/orderSumEdit"
@@ -16,9 +16,9 @@
         android:inputType="numberDecimal" />
 
     <TextView
-        android:text="Количество блюд:"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:text="Количество блюд:" />
 
     <EditText
         android:id="@+id/dishCountEdit"
@@ -28,9 +28,9 @@
 
     <TextView
         android:id="@+id/tipsText"
-        android:text="Чаевые: 0%"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:text="Чаевые: 0%" />
 
     <SeekBar
         android:id="@+id/tipsSeekBar"
@@ -39,9 +39,9 @@
         android:max="25" />
 
     <TextView
-        android:text="Скидка:"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:text="Скидка:" />
 
     <RadioGroup
         android:id="@+id/discountGroup"
@@ -51,35 +51,43 @@
 
         <RadioButton
             android:id="@+id/radio3"
-            android:text="3%"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false"
+            android:text="3%" />
 
         <RadioButton
             android:id="@+id/radio5"
-            android:text="5%"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false"
+            android:text="5%" />
 
         <RadioButton
             android:id="@+id/radio7"
-            android:text="7%"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false"
+            android:text="7%" />
 
         <RadioButton
             android:id="@+id/radio10"
-            android:text="10%"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false"
+            android:text="10%" />
     </RadioGroup>
 
     <TextView
         android:id="@+id/resultText"
-        android:text="Итого: 0 ₽"
-        android:textSize="20sp"
-        android:layout_marginTop="24dp"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Итого: 0 ₽"
+        android:textSize="20sp" />
 
 </LinearLayout>
