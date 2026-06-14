@@ -1,23 +1,15 @@
 package com.example.geoquiz
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.geoquiz.ui.theme.GeoQuizTheme
+
 
 data class Question(
-    val text: String,
-    val answer: Boolean
+    val text: String, val answer: Boolean
 )
 
 
@@ -26,6 +18,12 @@ class MainActivity : ComponentActivity() {
     private lateinit var trueButton: Button
     private lateinit var falseButton: Button
     private lateinit var nextButton: Button
+
+    private var currentQuestionIndex = 0
+    private var correctAnswersCount = 0
+    private var isCurrentQuestionAnswered = false
+
+    private val questions = listOf(Question("", true), Question("", false))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,10 +49,52 @@ class MainActivity : ComponentActivity() {
         updateQuestion()
     }
 
-    private fun updateQuestion() {}
+    private fun updateQuestion() {
+        val question = questions[currentQuestionIndex]
 
-    private fun checkAnswer(userAnswer: Boolean) {}
+        questionTextView.text = question.text
 
-    private fun goToNextQuestion() {}
+        isCurrentQuestionAnswered = false
+
+        trueButton.visibility = View.VISIBLE
+        falseButton.visibility = View.VISIBLE
+
+        nextButton.visibility = View.VISIBLE
+        nextButton.isEnabled = true
+    }
+
+    private fun checkAnswer(userAnswer: Boolean) {
+        if (isCurrentQuestionAnswered) return
+
+        val correctAnswer = questions[currentQuestionIndex].answer
+
+        if (userAnswer == correctAnswer) {
+            correctAnswersCount++
+            Toast.makeText(this, "Correct!", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "Incorrect!", Toast.LENGTH_SHORT).show()
+        }
+
+        isCurrentQuestionAnswered = true
+
+        trueButton.visibility = View.INVISIBLE
+        falseButton.visibility = View.INVISIBLE
+
+        if (currentQuestionIndex == questions.lastIndex) {
+            nextButton.visibility = View.INVISIBLE
+            nextButton.isEnabled = false
+
+            Toast.makeText(
+                this, "Result: $correctAnswersCount / ${questions.size}", Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private fun goToNextQuestion() {
+        if (currentQuestionIndex < questions.lastIndex) {
+            currentQuestionIndex++
+            updateQuestion()
+        }
+    }
 }
 
