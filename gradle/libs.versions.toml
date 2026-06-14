@@ -10,7 +10,7 @@ composeBom = "2026.02.01"
 roomRuntime = "2.8.3"
 lifecycleRuntimeKtx = "2.9.4"
 runtimeLivedata = "1.9.4"
-ksp = "2.1.10-1.0.31"
+ksp = "2.2.10-2.0.2"
 
 [libraries]
 androidx-runtime-livedata = { group = "androidx.compose.runtime", name = "runtime-livedata", version.ref = "runtimeLivedata" }
