@@ -7,21 +7,17 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 
-
 data class Question(
-    val text: String, val answer: Boolean
+    val text: String,
+    val answer: Boolean
 )
 
-
 class MainActivity : ComponentActivity() {
+
     private lateinit var questionTextView: TextView
     private lateinit var trueButton: Button
     private lateinit var falseButton: Button
     private lateinit var nextButton: Button
-
-    private var currentQuestionIndex = 0
-    private var correctAnswersCount = 0
-    private var isCurrentQuestionAnswered = false
 
     private val questions = listOf(
         Question("Canberra is the capital of Australia.", true),
@@ -31,6 +27,10 @@ class MainActivity : ComponentActivity() {
         Question("The Amazon River is the longest river in the Americas.", true),
         Question("Lake Baikal is the world's oldest and deepest freshwater lake.", true)
     )
+
+    private var currentQuestionIndex = 0
+    private var correctAnswersCount = 0
+    private var isCurrentQuestionAnswered = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,17 +57,26 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun updateQuestion() {
-        val question = questions[currentQuestionIndex]
+        if (currentQuestionIndex > questions.lastIndex) {
+            questionTextView.text = "Result: $correctAnswersCount / ${questions.size}"
+            nextButton.visibility = View.INVISIBLE
+        } else {
+            val question = questions[currentQuestionIndex]
 
-        questionTextView.text = question.text
+            if (currentQuestionIndex == questions.lastIndex) {
+                nextButton.text = "Finish the Quiz"
+            }
 
-        isCurrentQuestionAnswered = false
+            questionTextView.text = question.text
 
-        trueButton.visibility = View.VISIBLE
-        falseButton.visibility = View.VISIBLE
+            isCurrentQuestionAnswered = false
 
-        nextButton.visibility = View.VISIBLE
-        nextButton.isEnabled = true
+            trueButton.visibility = View.VISIBLE
+            falseButton.visibility = View.VISIBLE
+
+            nextButton.visibility = View.VISIBLE
+            nextButton.isEnabled = false
+        }
     }
 
     private fun checkAnswer(userAnswer: Boolean) {
@@ -83,25 +92,15 @@ class MainActivity : ComponentActivity() {
         }
 
         isCurrentQuestionAnswered = true
+        nextButton.isEnabled = true
 
         trueButton.visibility = View.INVISIBLE
         falseButton.visibility = View.INVISIBLE
-
-        if (currentQuestionIndex == questions.lastIndex) {
-            nextButton.visibility = View.INVISIBLE
-            nextButton.isEnabled = false
-
-            Toast.makeText(
-                this, "Result: $correctAnswersCount / ${questions.size}", Toast.LENGTH_LONG
-            ).show()
-        }
     }
 
     private fun goToNextQuestion() {
-        if (currentQuestionIndex < questions.lastIndex) {
-            currentQuestionIndex++
-            updateQuestion()
-        }
+        currentQuestionIndex++
+        updateQuestion()
+
     }
 }
-
