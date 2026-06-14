@@ -20,10 +20,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation3.runtime.NavKey
+import com.example.navigationdemo.Screen
+import com.example.navigationdemo.WelcomeScreen
 
 @Composable
-fun Home(onNavigation: (NavKey) -> Unit) {
+fun Home(onNavigation: (Screen) -> Unit) {
     var userName by remember { mutableStateOf("") }
     val onTextChange = { text: String ->
         userName = text
@@ -36,7 +37,7 @@ fun Home(onNavigation: (NavKey) -> Unit) {
                 title = "Enter your name", textState = userName, onTextChange = onTextChange
             )
             Spacer(modifier = Modifier.size(30.dp))
-            Button(onClick = {}) {
+            Button(onClick = {onNavigation(WelcomeScreen(userName))}) {
                 Text(text = "Register")
             }
         }

@@ -23,7 +23,7 @@ fun Profile(onClearBackStack: () -> Unit) {
                 "Setup your profile", style = MaterialTheme.typography.headlineSmall
             )
             Spacer(modifier = Modifier.size(30.dp))
-            Button(onClick = {}) {
+            Button(onClick = {onClearBackStack()}) {
                 Text(text = "Go Home")
             }
         }

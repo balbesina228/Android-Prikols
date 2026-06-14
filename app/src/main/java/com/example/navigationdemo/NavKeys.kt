@@ -1,13 +1,11 @@
 package com.example.navigationdemo
 
-import androidx.navigation3.runtime.NavKey
-import kotlinx.serialization.Serializable
+sealed interface Screen
 
-@Serializable
-data object HomeScreen : NavKey
+data object HomeScreen : Screen
 
-@Serializable
-data class WelcomeScreen(val name: String) : NavKey
+data class WelcomeScreen(
+    val name: String
+) : Screen
 
-@Serializable
-data object ProfileScreen : NavKey
+data object ProfileScreen : Screen
