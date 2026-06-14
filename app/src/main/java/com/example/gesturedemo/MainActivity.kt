@@ -160,12 +160,10 @@ fun ScrollableModifier(modifier: Modifier = Modifier) {
         modifier
             .fillMaxSize()
             .scrollable(
-                orientation = Orientation.Vertical,
-                state = rememberScrollableState { distance ->
+                orientation = Orientation.Vertical, state = rememberScrollableState { distance ->
                     offset += distance
                     distance
-                }
-            )
+                })
     ) {
         Box(modifier = Modifier
             .size(90.dp)
@@ -177,20 +175,19 @@ fun ScrollableModifier(modifier: Modifier = Modifier) {
 @Composable
 fun ScrollModifiers(modifier: Modifier = Modifier) {
     val image = ImageBitmap.imageResource(id = R.drawable.vacation)
-    Box(modifier = modifier
-        .size(150.dp)
-        .verticalScroll(rememberScrollState())
-        .horizontalScroll(rememberScrollState())) {
+    Box(
+        modifier = modifier
+            .size(150.dp)
+            .verticalScroll(rememberScrollState())
+            .horizontalScroll(rememberScrollState())
+    ) {
         Canvas(
-            modifier = Modifier
-                .size(360.dp, 270.dp)
-        )
-        {
+            modifier = Modifier.size(360.dp, 270.dp)
+        ) {
             drawImage(
                 image = image,
                 topLeft = Offset(
-                    x = 0f,
-                    y = 0f
+                    x = 0f, y = 0f
                 ),
             )
         }
@@ -200,16 +197,22 @@ fun ScrollModifiers(modifier: Modifier = Modifier) {
 @Composable
 fun MultiTouchDemo(modifier: Modifier = Modifier) {
     var scale by remember { mutableStateOf(1f) }
-    val state = rememberTransformableState {
-            scaleChange, offsetChange, rotationChange ->
+    var angle by remember { mutableStateOf(0f) }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    val state = rememberTransformableState { scaleChange, offsetChange, rotationChange ->
         scale *= scaleChange
+        angle += rotationChange
+        offset += offsetChange
     }
     Box(contentAlignment = Alignment.Center, modifier = modifier.fillMaxSize()) {
         Box(
-            Modifier
+            modifier
                 .graphicsLayer(
                     scaleX = scale,
-                    scaleY = scale
+                    scaleY = scale,
+                    rotationZ = angle,
+                    translationX = offset.x,
+                    translationY = offset.y
                 )
                 .transformable(state = state)
                 .background(Color.Blue)
@@ -217,6 +220,3 @@ fun MultiTouchDemo(modifier: Modifier = Modifier) {
         )
     }
 }
-
-
-
